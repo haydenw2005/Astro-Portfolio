@@ -76,11 +76,15 @@ import LightLayout from '../layouts/LightLayout.astro';
           </nav>
           <p class="bio">
             Currently a founding engineer at <a href="https://revyl.com/" target="_blank"><strong>Revyl</strong></a>,
-            where I work across infrastructure, agents, and new product systems, with Atlas as one of my main focuses.
-            I've built our Mac infrastructure, designed core user experiences, and architected our mobile-use agent.
+            where I work across infrastructure, product, and GTM engineering, with Atlas as a main focus.
+            I've created a framework-agnostic model of <a class="inline-link" href="https://revyl.com/blog/the-great-unwind/" target="_blank" rel="noopener noreferrer">durable product identity</a>,
+            architected our mobile and computer-use agent, and scaled our Mac farm from 10 minis in a living room
+            to a distributed fleet of thousands.
             Before that, I built GTM prospecting agents and agentic trading terminals for prediction markets. I studied
             systems, AI, and math at Purdue before dropping out.
-            <span class="bio-interests">I'm obsessed with sci-fi, graphs, and <span class="bio-highlight">leverage</span>.</span>
+            <span class="bio-interests">I'm obsessed with sci-fi, graphs, and <span class="bio-highlight leverage-word" tabindex="0"><span class="sr-only">leverage</span><span aria-hidden="true">{Array.from('leverage').map((letter, index) => (
+              <span class="leverage-letter" style={`--rise: ${1.8 * Math.expm1(index * 3 / 7) / Math.expm1(3)}em; --delay: ${index * 16}ms;`}>{letter}</span>
+            ))}</span></span>. All bottlenecks can be obliterated.</span>
           </p>
         </header>
 
@@ -231,7 +235,7 @@ import LightLayout from '../layouts/LightLayout.astro';
   .intro {
     display: grid;
     grid-template-columns: minmax(0, 800px);
-    row-gap: 16px;
+    row-gap: 20px;
     max-width: 1240px;
   }
 
@@ -242,7 +246,7 @@ import LightLayout from '../layouts/LightLayout.astro';
   h1 {
     margin: 0;
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: clamp(44px, 4.8vw, 64px);
+    font-size: clamp(52px, 5.4vw, 76px);
     line-height: 0.95;
     font-weight: 650;
     letter-spacing: -0.065em;
@@ -377,8 +381,8 @@ import LightLayout from '../layouts/LightLayout.astro';
     max-width: 710px;
     margin-top: 0;
     color: #35332f;
-    font-size: max(14px, 0.9rem);
-    line-height: 1.45;
+    font-size: max(16px, 1rem);
+    line-height: 1.5;
     letter-spacing: -0.01em;
   }
 
@@ -395,9 +399,47 @@ import LightLayout from '../layouts/LightLayout.astro';
     color: #9d6f13;
   }
 
+  .leverage-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .leverage-word:focus-visible {
+    outline: 1px solid rgba(157, 111, 19, 0.5);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .leverage-letter {
+    display: inline-block;
+    transform: translateY(0);
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .leverage-word:is(:hover, :focus-visible) .leverage-letter {
+    transform: translateY(calc(-1 * var(--rise)));
+    transition-delay: var(--delay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leverage-letter {
+      transition: none;
+    }
+  }
+
   .bio-interests {
     display: block;
-    margin-top: 10px;
+    margin-top: 14px;
+  }
+
+  .bio .inline-link {
+    color: inherit;
+    text-decoration-color: rgba(31, 31, 29, 0.2);
+  }
+
+  .bio .inline-link:hover,
+  .bio .inline-link:focus-visible {
+    text-decoration-color: #9d6f13;
   }
 
   .books {
@@ -738,15 +780,25 @@ import LightLayout from '../layouts/LightLayout.astro';
   }
 
   .writing {
-    max-width: 710px;
-    margin-top: 16px;
+    width: fit-content;
+    max-width: min(710px, 100%);
+    margin-top: 20px;
     padding: 0;
     border-bottom: 0;
   }
 
   .writing h2 {
-    margin-bottom: 4px;
-    font-size: max(12px, 0.8rem);
+    margin-bottom: 6px;
+    font-size: max(13px, 0.85rem);
+  }
+
+  .writing h2::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: 6px;
+    background: rgba(119, 114, 104, 0.35);
   }
 
   .writing-entry {
@@ -754,12 +806,12 @@ import LightLayout from '../layouts/LightLayout.astro';
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px 12px;
-    padding: 4px 0;
+    padding: 5px 0;
     line-height: 1.35;
   }
 
   .writing-entry a {
-    font-size: max(14px, 0.9rem);
+    font-size: max(16px, 1rem);
     font-weight: 500;
   }
 
@@ -771,7 +823,7 @@ import LightLayout from '../layouts/LightLayout.astro';
   .writing-entry p {
     margin-top: 0;
     color: #56524b;
-    font-size: max(12px, 0.8rem);
+    font-size: max(14px, 0.875rem);
     line-height: 1.35;
   }
 
@@ -873,12 +925,12 @@ import LightLayout from '../layouts/LightLayout.astro';
       grid-row: 2;
       margin-right: auto;
       margin-left: auto;
-      font-size: 14px;
-      line-height: 1.4;
+      font-size: 13.6px;
+      line-height: 1.45;
     }
 
     h1 {
-      font-size: clamp(36px, 6vw, 48px);
+      font-size: clamp(40px, 6.4vw, 52px);
       line-height: 0.9;
       letter-spacing: -0.058em;
     }
@@ -918,8 +970,8 @@ import LightLayout from '../layouts/LightLayout.astro';
     nav a,
     nav a:nth-child(n) {
       position: static;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       transform: none;
     }
 
@@ -967,7 +1019,7 @@ import LightLayout from '../layouts/LightLayout.astro';
 
     h1 {
       max-width: 100%;
-      font-size: clamp(32px, 9vw, 40px);
+      font-size: clamp(36px, 10vw, 44px);
       line-height: 0.92;
       letter-spacing: -0.058em;
       white-space: nowrap;
@@ -979,8 +1031,8 @@ import LightLayout from '../layouts/LightLayout.astro';
     }
 
     .bio {
-      font-size: 14px;
-      line-height: 1.4;
+      font-size: 13.6px;
+      line-height: 1.45;
       overflow-wrap: break-word;
     }
 
