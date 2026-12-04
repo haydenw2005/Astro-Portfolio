@@ -67,6 +67,9 @@ import LightLayout from '../layouts/LightLayout.astro';
                 <path d="M4 4h4.5l3.9 5.25L17.15 4H20l-6.25 6.9L20.6 20h-4.5l-4.3-5.75L6.6 20H3.75l6.7-7.4L4 4Zm3.45 1.55 9.45 12.9h1.25L8.7 5.55H7.45Z" />
               </svg>
             </a>
+            <a href="https://revyl.com/" target="_blank" rel="noopener noreferrer" aria-label="Revyl" title="Revyl">
+              <img class="revyl-logo" src="/images/revyl-mark-black.png" alt="" width="24" height="24" />
+            </a>
             <button class="orbit-dial" type="button" aria-label="Reveal banner image">
               <img src="/favicon.png" alt="" />
             </button>
@@ -81,6 +84,18 @@ import LightLayout from '../layouts/LightLayout.astro';
             I'm obsessed with sci-fi, graphs, and <span class="bio-highlight">leverage</span>.
           </p>
         </header>
+
+        <section class="writing" id="writing" aria-labelledby="writing-title">
+          <h2 id="writing-title">Writing</h2>
+          <article class="writing-entry">
+            <a href="https://revyl.com/blog/pattern-engineering/" target="_blank" rel="noopener noreferrer">Pattern Engineering</a>
+            <p>Shaping the loops, closing the loops</p>
+          </article>
+          <article class="writing-entry">
+            <a href="https://revyl.com/blog/the-great-unwind/" target="_blank" rel="noopener noreferrer">The Great Unwind</a>
+            <p>When frameworks stop making sense</p>
+          </article>
+        </section>
 
       </div>
 
@@ -474,6 +489,19 @@ import LightLayout from '../layouts/LightLayout.astro';
     --orbit-y: -241px;
   }
 
+  nav a:nth-child(5) {
+    --orbit-x: -350px;
+    --orbit-y: -37px;
+  }
+
+  .revyl-logo {
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
   nav a:hover,
   nav a:focus-visible {
     background: rgba(249, 245, 235, 0.92);
@@ -703,6 +731,38 @@ import LightLayout from '../layouts/LightLayout.astro';
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .writing {
+    max-width: 710px;
+    margin-top: 36px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .writing h2 {
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+  }
+
+  .writing-entry {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e1d8;
+  }
+
+  .writing-entry a {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .writing-entry a:focus-visible {
+    outline: 2px solid #9d6f13;
+    outline-offset: 4px;
+  }
+
+  .writing-entry p {
+    margin-top: 4px;
+    color: #56524b;
   }
 
   p {
